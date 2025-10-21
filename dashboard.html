@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="jobMatchApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobMatch AI - Dashboard</title>
+    
+    <!-- AngularJS -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        [ng-cloak] { display: none; }
+        
+        .slide-in {
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+</head>
+<body ng-controller="MainController" ng-cloak class="bg-gray-50">
+    
+    <!-- Notification Toast -->
+    <div ng-if="notification" class="fixed top-4 right-4 z-50 slide-in">
+        <div class="px-6 py-4 rounded-lg shadow-2xl border-2" 
+             ng-class="{
+                 'bg-green-50 border-green-300 text-green-800': notification.type === 'success',
+                 'bg-red-50 border-red-300 text-red-800': notification.type === 'error',
+                 'bg-blue-50 border-blue-300 text-blue-800': notification.type === 'info'
+             }">
+            <div class="flex items-center gap-3">
+                <i class="fas" ng-class="{
+                    'fa-check-circle': notification.type === 'success',
+                    'fa-exclamation-circle': notification.type === 'error',
+                    'fa-info-circle': notification.type === 'info'
+                }"></i>
+                <span class="font-semibold">{{notification.message}}</span>
+                <button ng-click="closeNotification()" class="ml-4 hover:opacity-70">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 gradient-bg rounded-xl flex items-center justify-center shadow-lg">
+                        <i class="fas fa-bolt text-white text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-transparent bg-clip-text gradient-bg">
+                            JobMatch AI
+                        </h1>
+                        <p class="text-sm text-gray-600">Production ETL Pipeline System v2.0</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div ng-if="pipelineHealth" class="flex items-center gap-2 px-4 py-2 bg-green-50 text-green-700 rounded-lg border border-green-200">
+                        <i class="fas fa-heartbeat"></i>
+                        <span class="text-sm font-semibold">Pipeline: {{pipelineHealth.status}}</span>
+                    </div>
+                    <button ng-click="checkHealth()" class="p-2 hover:bg-gray-100 rounded-lg transition-colors" title="Refresh">
+                        <i class="fas fa-sync-alt" ng-class="{'fa-spin': loading.health}"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <div class="flex gap-2 mt-4">
+                <button ng-repeat="tab in tabs" 
+                        ng-click="activeTab = tab.id"
+                        class="px-6 py-2 rounded-lg font-semibold capitalize transition-all duration-300"
+                        ng-class="activeTab === tab.id ? 'bg-blue-600 text-white shadow-md' : 'bg-white text-gray-600 hover:bg-gray-100 border border-gray-200'">
+                    <i class="fas {{tab.icon}} mr-2"></i>{{tab.name}}
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-6 py-8">
+        
+        <!-- Dashboard Tab -->
+        <div ng-show="activeTab === 'dashboard'" class="fade-in">
+            
+            <!-- Statistics Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-xl p-6 border border-gray-200 card-hover">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="p-3 rounded-lg bg-blue-100">
+                            <i class="fas fa-database text-blue-600 text-2xl"></i>
+                        </div>
+                        <i class="fas fa-arrow-up text-green-500"></i>
+                    </div>
+                    <p class="text-sm text-gray-600 font-medium mb-1">Total Matches</p>
+                    <p class="text-3xl font-bold text-gray-900 mb-2">{{stats.total_matches || 0}}</p>
+                    <p class="text-sm text-gray-500">Jobs found</p>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 border border-gray-200 card-hover">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="p-3 rounded-lg bg-yellow-100">
+                            <i class="fas fa-star text-yellow-600 text-2xl"></i>
+                        </div>
+                        <i class="fas fa-arrow-up text-green-500"></i>
+                    </div>
+                    <p class="text-sm text-gray-600 font-medium mb-1">High Matches</p>
+                    <p class="text-3xl font-bold text-gray-900 mb-2">{{stats.high_matches || 0}}</p>
+                    <p class="text-sm text-gray-500">85%+ score</p>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 border border-gray-200 card-hover">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="p-3 rounded-lg bg-green-100">
+                            <i class="fas fa-check-circle text-green-600 text-2xl"></i>
+                        </div>
+                        <i class="fas fa-chart-line text-green-500"></i>
+                    </div>
+                    <p class="text-sm text-gray-600 font-medium mb-1">Applied</p>
+                    <p class="text-3xl font-bold text-gray-900 mb-2">{{stats.applied_count || 0}}</p>
+                    <p class="text-sm text-gray-500">This session</p>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 border border-gray-200 card-hover">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="p-3 rounded-lg bg-purple-100">
+                            <i class="fas fa-chart-bar text-purple-600 text-2xl"></i>
+                        </div>
+                        <i class="fas fa-trophy text-yellow-500"></i>
+                    </div>
+                    <p class="text-sm text-gray-600 font-medium mb-1">Average Score</p>
+                    <p class="text-3xl font-bold text-gray-900 mb-2">{{stats.avg_score || 0}}%</p>
+                    <p class="text-sm text-gray-500">Match quality</p>
+                </div>
+            </div>
+
+            <!-- Resume Upload Section -->
+            <div ng-if="!resumeUploaded" class="bg-white rounded-xl p-8 border-2 border-dashed border-gray-300 mb-8 hover:border-blue-500 transition-all duration-300">
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-file-upload text-blue-600 text-4xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Upload Your Resume</h3>
+                    <p class="text-gray-600 mb-6">Start the ETL pipeline by uploading your resume (PDF or DOCX)</p>
+                    
+                    <label class="inline-block cursor-pointer">
+                        <input type="file" 
+                               id="resumeFile"
+                               accept=".pdf,.docx" 
+                               class="hidden"
+                               ng-disabled="loading.upload"
+                               onchange="angular.element(this).scope().uploadResume(this.files[0])">
+                        <span class="px-8 py-4 gradient-bg text-white rounded-xl inline-flex items-center gap-2 font-semibold shadow-lg hover:shadow-xl transition-all duration-300">
+                            <i class="fas" ng-class="loading.upload ? 'fa-spinner fa-spin' : 'fa-upload'"></i>
+                            {{loading.upload ? 'Processing...' : 'Choose File'}}
+                        </span>
+                    </label>
+                    <p class="text-sm text-gray-500 mt-4">
+                        <i class="fas fa-info-circle mr-1"></i>
+                        Supports PDF and DOCX files (Max 10MB)
+                    </p>
+                </div>
+            </div>
+
+            <!-- Resume Success -->
+            <div ng-if="resumeUploaded" class="bg-gradient-to-r from-green-50 to-blue-50 rounded-xl p-6 mb-8 border-2 border-green-200 shadow-md">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 bg-green-100 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-check-circle text-green-600 text-3xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-900 mb-1">
+                                <i class="fas fa-robot mr-2"></i>Resume Processed by ETL Pipeline
+                            </h3>
+                            <div class="flex items-center gap-4 text-sm text-gray-600">
+                                <span>
+                                    <i class="fas fa-code mr-1"></i>
+                                    {{resumeData.skills.length}} skills identified
+                                </span>
+                                <span>
+                                    <i class="fas fa-clock mr-1"></i>
+                                    {{resumeData.experience}}
+                                </span>
+                                <span>
+                                    <i class="fas fa-envelope mr-1"></i>
+                                    {{resumeData.email}}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <label class="cursor-pointer">
+                        <input type="file" 
+                               accept=".pdf,.docx" 
+                               class="hidden"
+                               onchange="angular.element(this).scope().uploadResume(this.files[0])">
+                        <span class="px-4 py-2 bg-white border-2 border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 font-semibold transition-all duration-300">
+                            <i class="fas fa-sync-alt mr-2"></i>Update Resume
+                        </span>
+                    </label>
+                </div>
+
+                <!-- Skills Display -->
+                <div class="mt-4 pt-4 border-t border-gray-200">
+                    <p class="text-sm font-semibold text-gray-700 mb-2">
+                        <i class="fas fa-tags mr-2"></i>Extracted Skills:
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span ng-repeat="skill in resumeData.skills" 
+                              class="px-3 py-1 bg-blue-100 text-blue-700 rounded-lg text-sm font-medium border border-blue-200">
+                            {{skill}}
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Job Search Configuration -->
+            <div ng-if="resumeUploaded" class="bg-white rounded-xl p-6 shadow-md border border-gray-200 mb-8">
+                <h3 class="text-xl font-bold text-gray-900 mb-4">
+                    <i class="fas fa-search text-blue-600 mr-2"></i>
+                    ETL Job Search Configuration
+                </h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            <i class="fas fa-keyboard mr-1"></i>Search Query
+                        </label>
+                        <input type="text" 
+                               ng-model="searchQuery"
+                               class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none transition-colors"
+                               placeholder="e.g., python developer">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            <i class="fas fa-sliders-h mr-1"></i>Match Threshold: {{threshold}}%
+                        </label>
+                        <input type="range" 
+                               ng-model="threshold"
+                               min="70" 
+                               max="95"
+                               class="w-full h-3 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                        <div class="flex justify-between text-xs text-gray-500 mt-1">
+                            <span>70% (Relaxed)</span>
+                            <span>95% (Strict)</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-end">
+                        <button ng-click="searchJobs()"
+                                ng-disabled="loading.search"
+                                class="w-full px-6 py-3 gradient-bg text-white rounded-lg font-bold hover:shadow-lg transition-all duration-300 disabled:opacity-50">
+                            <i class="fas mr-2" ng-class="loading.search ? 'fa-spinner fa-spin' : 'fa-rocket'"></i>
+                            {{loading.search ? 'Searching...' : 'Start ETL Pipeline'}}
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mt-4 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="text-sm text-blue-800">
+                        <i class="fas fa-info-circle mr-2"></i>
+                        <strong>Pipeline Flow:</strong> Extract from APIs → Transform & Validate → ML Scoring → Filter {{threshold}}%+ matches → Load Results
+                    </p>
+                </div>
+            </div>
+
+            <!-- Pipeline Status -->
+            <div ng-if="lastSearchMetrics" class="bg-white rounded-xl p-6 shadow-md border border-gray-200">
+                <h3 class="text-lg font-bold text-gray-900 mb-4">
+                    <i class="fas fa-chart-line text-purple-600 mr-2"></i>
+                    Last ETL Pipeline Execution
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="text-center p-4 bg-blue-50 rounded-lg">
+                        <p class="text-2xl font-bold text-blue-600">{{lastSearchMetrics.extracted}}</p>
+                        <p class="text-sm text-gray-600">Jobs Extracted</p>
+                    </div>
+                    <div class="text-center p-4 bg-green-50 rounded-lg">
+                        <p class="text-2xl font-bold text-green-600">{{lastSearchMetrics.matched}}</p>
+                        <p class="text-sm text-gray-600">Matches Found</p>
+                    </div>
+                    <div class="text-center p-4 bg-purple-50 rounded-lg">
+                        <p class="text-2xl font-bold text-purple-600">{{lastSearchMetrics.extractionTime}}s</p>
+                        <p class="text-sm text-gray-600">Extraction Time</p>
+                    </div>
+                    <div class="text-center p-4 bg-yellow-50 rounded-lg">
+                        <p class="text-2xl font-bold text-yellow-600">{{lastSearchMetrics.matchingTime}}s</p>
+                        <p class="text-sm text-gray-600">Matching Time</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Jobs Tab -->
+        <div ng-show="activeTab === 'jobs'" class="fade-in">
+            
+            <!-- Filters -->
+            <div class="bg-white rounded-xl p-4 mb-6 shadow-md border border-gray-200">
+                <div class="flex items-center justify-between flex-wrap gap-4">
+                    <div class="flex items-center gap-4">
+                        <i class="fas fa-filter text-gray-600"></i>
+                        <select ng-model="filterScore" 
+                                class="px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none font-semibold">
+                            <option value="all">All Scores</option>
+                            <option value="90">90%+ Excellent</option>
+                            <option value="85">85%+ Very Good</option>
+                            <option value="80">80%+ Good</option>
+                        </select>
+                        <select ng-model="sortBy"
+                                class="px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none font-semibold">
+                            <option value="score">Sort by Score</option>
+                            <option value="recent">Sort by Recent</option>
+                        </select>
+                    </div>
+                    <div class="text-sm text-gray-600 font-semibold">
+                        <i class="fas fa-list mr-2"></i>
+                        Showing {{getFilteredJobs().length}} of {{jobs.length}} jobs
+                    </div>
+                </div>
+            </div>
+
+            <!-- Jobs List -->
+            <div ng-if="jobs.length > 0" class="space-y-6">
+                <div ng-repeat="job in getFilteredJobs() track by $index" 
+                     class="bg-white rounded-xl border border-gray-200 p-6 card-hover">
+                    
+                    <!-- Job Header -->
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-2 flex-wrap">
+                                <h3 class="text-xl font-bold text-gray-900">{{job.job.title}}</h3>
+                                <span class="px-3 py-1 rounded-full text-sm font-bold border-2"
+                                      ng-class="getScoreBadgeClass(job.score)">
+                                    <i class="fas fa-percentage mr-1"></i>{{job.score}}% Match
+                                </span>
+                                <span ng-if="job.applied" 
+                                      class="px-3 py-1 rounded-full text-sm font-semibold bg-gray-100 text-gray-600 border-2 border-gray-300">
+                                    <i class="fas fa-check mr-1"></i>Applied
+                                </span>
+                            </div>
+
+                            <div class="flex items-center gap-4 text-gray-600 mb-3 flex-wrap">
+                                <div>
+                                    <i class="fas fa-building mr-1"></i>
+                                    <span class="font-semibold">{{job.job.company}}</span>
+                                </div>
+                                <div>
+                                    <i class="fas fa-map-marker-alt mr-1"></i>
+                                    <span>{{job.job.location}}</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-4 text-sm text-gray-500 mb-4 flex-wrap">
+                                <div>
+                                    <i class="fas fa-dollar-sign mr-1"></i>
+                                    <span>{{job.job.salary}}</span>
+                                </div>
+                                <div>
+                                    <i class="fas fa-clock mr-1"></i>
+                                    <span>{{formatDate(job.job.posted_date)}}</span>
+                                </div>
+                                <span class="px-2 py-1 bg-blue-50 text-blue-700 rounded text-xs font-medium">
+                                    <i class="fas fa-link mr-1"></i>{{job.job.source}}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Matched Skills -->
+                    <div class="mb-4">
+                        <div class="flex items-center gap-2 mb-2">
+                            <i class="fas fa-award text-blue-600"></i>
+                            <span class="text-sm font-semibold text-gray-700">Matched Skills:</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span ng-repeat="skill in job.matched_skills | limitTo:10" 
+                                  class="px-3 py-1 bg-blue-50 text-blue-700 rounded-lg text-sm font-medium border border-blue-200">
+                                {{skill}}
+                            </span>
+                            <span ng-if="job.matched_skills.length > 10"
+                                  class="px-3 py-1 bg-gray-50 text-gray-600 rounded-lg text-sm font-medium border border-gray-200">
+                                +{{job.matched_skills.length - 10}} more
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Score Breakdown -->
+                    <div class="mb-4 p-3 bg-gray-50 rounded-lg">
+                        <p class="text-xs font-semibold text-gray-600 mb-2">
+                            <i class="fas fa-chart-pie mr-1"></i>ETL Scoring Breakdown:
+                        </p>
+                        <div class="grid grid-cols-2 gap-3 text-sm">
+                            <div>
+                                <p class="text-gray-600 mb-1">Keyword Match (60%)</p>
+                                <div class="flex items-center gap-2">
+                                    <div class="flex-1 bg-gray-200 rounded-full h-2">
+                                        <div class="h-2 rounded-full" 
+                                             ng-class="getScoreColor(job.keyword_match)" 
+                                             ng-style="{'width': job.keyword_match + '%'}"></div>
+                                    </div>
+                                    <span class="font-semibold text-gray-700">{{job.keyword_match}}%</span>
+                                </div>
+                            </div>
+                            <div>
+                                <p class="text-gray-600 mb-1">Semantic Match (40%)</p>
+                                <div class="flex items-center gap-2">
+                                    <div class="flex-1 bg-gray-200 rounded-full h-2">
+                                        <div class="h-2 rounded-full" 
+                                             ng-class="getScoreColor(job.semantic_match)" 
+                                             ng-style="{'width': job.semantic_match + '%'}"></div>
+                                    </div>
+                                    <span class="font-semibold text-gray-700">{{job.semantic_match}}%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="flex gap-3">
+                        <button ng-click="openJob(job.job.url)"
+                                class="flex-1 px-4 py-3 gradient-bg text-white rounded-lg font-semibold hover:shadow-lg transition-all duration-300">
+                            <i class="fas fa-external-link-alt mr-2"></i>View & Apply
+                        </button>
+                        <button ng-if="!job.applied"
+                                ng-click="markApplied($index)"
+                                class="px-4 py-3 border-2 border-green-500 text-green-600 rounded-lg font-semibold hover:bg-green-50 transition-all duration-300">
+                            <i class="fas fa-check-circle"></i>
+                        </button>
+                        <button class="px-4 py-3 border-2 border-gray-300 text-gray-600 rounded-lg font-semibold hover:bg-gray-50 transition-all duration-300">
+                            <i class="fas fa-bookmark"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- No Jobs Message -->
+            <div ng-if="jobs.length === 0" class="bg-white rounded-xl p-12 text-center border border-gray-200">
+                <i class="fas fa-search text-gray-400 text-6xl mb-4"></i>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">No jobs found yet</h3>
+                <p class="text-gray-600 mb-4">Upload your resume and run the ETL pipeline to find matching jobs</p>
+                <button ng-click="activeTab = 'dashboard'"
+                        class="px-6 py-3 gradient-bg text-white rounded-lg font-semibold hover:shadow-lg transition-all duration-300">
+                    <i class="fas fa-arrow-left mr-2"></i>Go to Dashboard
+                </button>
+            </div>
+        </div>
+
+        <!-- Analytics Tab -->
+        <div ng-show="activeTab === 'analytics'" class="fade-in">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Pipeline Health -->
+                <div class="bg-white rounded-xl p-6 shadow-md border border-gray-200">
+                    <h3 class="text-lg font-bold text-gray-900 mb-4">
+                        <i class="fas fa-heartbeat text-red-600 mr-2"></i>
+                        ETL Pipeline Health
+                    </h3>
+                    <div ng-if="pipelineHealth" class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">Overall Status:</span>
+                            <span class="font-bold text-green-600">
+                                <i class="fas fa-check-circle mr-1"></i>{{pipelineHealth.status}}
+                            </span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">Resume ETL:</span>
+                            <span class="px-3 py-1 rounded-full text-sm font-semibold"
+                                  ng-class="pipelineHealth.pipelines.resume_etl === 'operational' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'">
+                                {{pipelineHealth.pipelines.resume_etl}}
+                            </span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">Job Data ETL:</span>
+                            <span class="px-3 py-1 rounded-full text-sm font-semibold"
+                                  ng-class="pipelineHealth.pipelines.job_etl === 'operational' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'">
+                                {{pipelineHealth.pipelines.job_etl}}
+                            </span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">Matching ETL:</span>
+                            <span class="px-3 py-1 rounded-full text-sm font-semibold"
+                                  ng-class="pipelineHealth.pipelines.matching_etl === 'operational' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'">
+                                {{pipelineHealth.pipelines.matching_etl}}
+                            </span>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-200">
+                            <p class="text-xs text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>
+                                Last checked: {{pipelineHealth.timestamp | date:'medium'}}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Database Status -->
+                <div class="bg-white rounded-xl p-6 shadow-md border border-gray-200">
+                    <h3 class="text-lg font-bold text-gray-900 mb-4">
+                        <i class="fas fa-database text-purple-600 mr-2"></i>
+                        Database Status
+                    </h3>
+                    <div ng-if="pipelineHealth && pipelineHealth.database" class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">Connection:</span>
+                            <span ng-class="pipelineHealth.database.connected ? 'text-green-600' : 'text-red-600'" class="font-bold">
+                                <i class="fas" ng-class="pipelineHealth.database.connected ? 'fa-check-circle' : 'fa-times-circle'"></i>
+                                {{pipelineHealth.database.connected ? 'Connected' : 'Disconnected'}}
+                            </span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">Resume Loaded:</span>
+                            <span ng-class="pipelineHealth.database.resume_loaded ? 'text-green-600' : 'text-yellow-600'" class="font-bold">
+                                {{pipelineHealth.database.resume_loaded ? 'Yes' : 'No'}}
+                            </span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">Jobs in Database:</span>
+                            <span class="font-bold text-blue-600">{{pipelineHealth.database.jobs_count || 0}}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Quality Report -->
+                <div class="bg-white rounded-xl p-6 shadow-md border border-gray-200">
+                    <h3 class="text-lg font-bold text-gray-900 mb-4">
+                        <i class="fas fa-shield-alt text-green-600 mr-2"></i>
+                        Data Quality Report
+                    </h3>
+                    <button ng-click="getDataQuality()" 
+                            ng-disabled="loading.quality"
+                            class="w-full px-4 py-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors mb-4">
+                        <i class="fas mr-2" ng-class="loading.quality ? 'fa-spinner fa-spin' : 'fa-sync'"></i>
+                        {{loading.quality ? 'Loading...' : 'Refresh Quality Report'}}
+                    </button>
+                    <div ng-if="dataQuality" class="space-y-4">
+                        <div>
+                            <p class="text-sm font-semibold text-gray-700 mb-2">Resume Quality:</p>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Skills Extracted:</span>
+                                    <span class="font-semibold">{{dataQuality.resume_quality.skills_count}}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Email Found:</span>
+                                    <span ng-class="dataQuality.resume_quality.has_email ? 'text-green-600' : 'text-red-600'" class="font-semibold">
+                                        {{dataQuality.resume_quality.has_email ? 'Yes' : 'No'}}
+                                    </span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Experience:</span>
+                                    <span ng-class="dataQuality.resume_quality.has_experience ? 'text-green-600' : 'text-red-600'" class="font-semibold">
+                                        {{dataQuality.resume_quality.has_experience ? 'Found' : 'Not Found'}}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pt-4 border-t border-gray-200">
+                            <p class="text-sm font-semibold text-gray-700 mb-2">Jobs Quality:</p>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Complete Jobs:</span>
+                                    <span class="font-semibold">{{dataQuality.jobs_quality.complete_jobs}} / {{dataQuality.jobs_quality.total_jobs}}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">With Salary Info:</span>
+                                    <span class="font-semibold">{{dataQuality.jobs_quality.with_salary}}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Avg Description:</span>
+                                    <span class="font-semibold">{{dataQuality.jobs_quality.avg_description_length}} chars</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pt-4 border-t border-gray-200">
+                            <p class="text-sm font-semibold text-gray-700 mb-2">Data Sources:</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span ng-repeat="source in dataQuality.data_lineage.sources"
+                                      class="px-3 py-1 bg-purple-100 text-purple-700 rounded-lg text-xs font-semibold">
+                                    {{source}}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Info -->
+                <div class="bg-white rounded-xl p-6 shadow-md border border-gray-200">
+                    <h3 class="text-lg font-bold text-gray-900 mb-4">
+                        <i class="fas fa-info-circle text-blue-600 mr-2"></i>
+                        System Information
+                    </h3>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">Backend Version:</span>
+                            <span class="font-semibold text-gray-900">v2.0</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">Frontend:</span>
+                            <span class="font-semibold text-gray-900">AngularJS</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">ETL Pipelines:</span>
+                            <span class="font-semibold text-gray-900">3 Active</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600">API Endpoint:</span>
+                            <span class="font-mono text-xs text-gray-600">{{apiUrl}}</span>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-200">
+                            <a href="https://github.com/yourusername/jobmatch-ai" target="_blank" 
+                               class="flex items-center justify-center gap-2 px-4 py-2 bg-gray-800 text-white rounded-lg hover:bg-gray-700 transition-colors">
+                                <i class="fab fa-github"></i>
+                                View on GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 mt-12">
+        <div class="max-w-7xl mx-auto px-6 py-6">
+            <div class="flex items-center justify-between flex-wrap gap-4">
+                <div class="text-sm text-gray-600">
+                    <i class="fas fa-copyright mr-1"></i>
+                    2025 JobMatch AI - Production ETL Pipeline System
+                </div>
+                <div class="flex items-center gap-4">
+                    <span ng-if="resumeUploaded" class="flex items-center gap-2 px-3 py-1 bg-green-100 text-green-700 rounded-lg text-sm font-semibold">
+                        <i class="fas fa-robot pulse"></i>
+                        ETL Pipelines Active
+                    </span>
+                    <span class="text-sm text-gray-600">
+                        <i class="fas fa-server mr-1"></i>
+                        Backend: <span ng-class="pipelineHealth ? 'text-green-600' : 'text-red-600'" class="font-semibold">
+                            {{pipelineHealth ? 'Connected' : 'Disconnected'}}
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AngularJS App -->
+    <script>
+        var app = angular.module('jobMatchApp', []);
+
+        app.controller('MainController', ['$scope', '$http', '$timeout', function($scope, $http, $timeout) {
+            // API Configuration
+            $scope.apiUrl = 'http://localhost:5050/api';
+            
+            // State
+            $scope.activeTab = 'dashboard';
+            $scope.resumeUploaded = false;
+            $scope.jobs = [];
+            $scope.stats = {};
+            $scope.resumeData = null;
+            $scope.pipelineHealth = null;
+            $scope.dataQuality = null;
+            $scope.notification = null;
+            $scope.lastSearchMetrics = null;
+            
+            // Search Configuration
+            $scope.searchQuery = 'developer';
+            $scope.threshold = 85;
+            $scope.filterScore = 'all';
+            $scope.sortBy = 'score';
+            
+            // Loading States
+            $scope.loading = {
+                upload: false,
+                search: false,
+                health: false,
+                quality: false
+            };
+            
+            // Tabs
+            $scope.tabs = [
+                { id: 'dashboard', name: 'Dashboard', icon: 'fa-tachometer-alt' },
+                { id: 'jobs', name: 'Jobs', icon: 'fa-briefcase' },
+                { id: 'analytics', name: 'Analytics', icon: 'fa-chart-line' }
+            ];
+
+            // Initialize
+            $scope.init = function() {
+                $scope.checkHealth();
+                $scope.loadStats();
+            };
+
+            // Show Notification
+            $scope.showNotification = function(message, type) {
+                $scope.notification = { message: message, type: type || 'info' };
+                $timeout(function() {
+                    $scope.notification = null;
+                }, 5050);
+            };
+
+            // Close Notification
+            $scope.closeNotification = function() {
+                $scope.notification = null;
+            };
+
+            // Check Backend Health
+            $scope.checkHealth = function() {
+                $scope.loading.health = true;
+                $http.get('http://localhost:5050/health')
+                    .then(function(response) {
+                        return $http.get($scope.apiUrl + '/pipeline-health');
+                    })
+                    .then(function(response) {
+                        $scope.pipelineHealth = response.data;
+                        $scope.showNotification('Backend connected successfully!', 'success');
+                    })
+                    .catch(function(error) {
+                        $scope.showNotification('Backend not running. Please start the server.', 'error');
+                    })
+                    .finally(function() {
+                        $scope.loading.health = false;
+                    });
+            };
+
+            // Load Statistics
+            $scope.loadStats = function() {
+                $http.get($scope.apiUrl + '/stats')
+                    .then(function(response) {
+                        $scope.stats = response.data;
+                    })
+                    .catch(function(error) {
+                        console.error('Failed to load stats:', error);
+                    });
+            };
+
+            // Upload Resume
+            $scope.uploadResume = function(file) {
+                if (!file) return;
+                
+                $scope.loading.upload = true;
+                var formData = new FormData();
+                formData.append('file', file);
+
+                $http.post($scope.apiUrl + '/upload-resume', formData, {
+                    headers: { 'Content-Type': undefined },
+                    transformRequest: angular.identity
+                })
+                .then(function(response) {
+                    if (response.data.success) {
+                        $scope.resumeUploaded = true;
+                        $scope.resumeData = response.data.data;
+                        $scope.showNotification('Resume parsed successfully! ETL Pipeline Stage 1 Complete.', 'success');
+                    } else {
+                        $scope.showNotification(response.data.error || 'Upload failed', 'error');
+                    }
+                })
+                .catch(function(error) {
+                    $scope.showNotification('Upload failed: ' + (error.data?.error || error.statusText), 'error');
+                })
+                .finally(function() {
+                    $scope.loading.upload = false;
+                    // Reset file input
+                    document.getElementById('resumeFile').value = '';
+                });
+            };
+
+            // Search Jobs
+            $scope.searchJobs = function() {
+                if (!$scope.resumeUploaded) {
+                    $scope.showNotification('Please upload your resume first!', 'error');
+                    return;
+                }
+
+                $scope.loading.search = true;
+                $scope.showNotification('Starting ETL Pipeline: Extract → Transform → Load → Score', 'info');
+
+                var params = {
+                    query: $scope.searchQuery,
+                    threshold: $scope.threshold
+                };
+
+                $http.get($scope.apiUrl + '/search-jobs', { params: params })
+                    .then(function(response) {
+                        if (response.data.success) {
+                            $scope.jobs = response.data.jobs;
+                            
+                            // Store metrics
+                            $scope.lastSearchMetrics = {
+                                extracted: response.data.total_jobs_searched,
+                                matched: response.data.matches_found,
+                                extractionTime: response.data.pipeline_metrics?.extraction?.processing_time?.toFixed(2) || 'N/A',
+                                matchingTime: response.data.pipeline_metrics?.matching?.processing_time?.toFixed(2) || 'N/A'
+                            };
+                            
+                            $scope.loadStats();
+                            $scope.showNotification(
+                                'ETL Pipeline Complete! Found ' + response.data.matches_found + ' matching jobs.', 
+                                'success'
+                            );
+                            $scope.activeTab = 'jobs';
+                        } else {
+                            $scope.showNotification(response.data.error || 'Search failed', 'error');
+                        }
+                    })
+                    .catch(function(error) {
+                        $scope.showNotification('Search failed: ' + (error.data?.error || error.statusText), 'error');
+                    })
+                    .finally(function() {
+                        $scope.loading.search = false;
+                    });
+            };
+
+            // Mark Job as Applied
+            $scope.markApplied = function(index) {
+                var job = $scope.jobs[index];
+                var jobId = job.job.title + '_' + job.job.company;
+
+                $http.post($scope.apiUrl + '/mark-applied', { job_id: jobId })
+                    .then(function(response) {
+                        $scope.jobs[index].applied = true;
+                        $scope.loadStats();
+                        $scope.showNotification('Marked as applied!', 'success');
+                    })
+                    .catch(function(error) {
+                        $scope.showNotification('Failed to mark as applied', 'error');
+                    });
+            };
+
+            // Get Data Quality Report
+            $scope.getDataQuality = function() {
+                $scope.loading.quality = true;
+                $http.get($scope.apiUrl + '/data-quality')
+                    .then(function(response) {
+                        $scope.dataQuality = response.data;
+                        $scope.showNotification('Data quality report loaded', 'success');
+                    })
+                    .catch(function(error) {
+                        $scope.showNotification('Failed to load data quality report', 'error');
+                    })
+                    .finally(function() {
+                        $scope.loading.quality = false;
+                    });
+            };
+
+            // Open Job URL
+            $scope.openJob = function(url) {
+                window.open(url, '_blank');
+            };
+
+            // Filter Jobs
+            $scope.getFilteredJobs = function() {
+                var filtered = $scope.jobs;
+
+                // Apply score filter
+                if ($scope.filterScore !== 'all') {
+                    var minScore = parseInt($scope.filterScore);
+                    filtered = filtered.filter(function(job) {
+                        return job.score >= minScore;
+                    });
+                }
+
+                // Apply sorting
+                if ($scope.sortBy === 'score') {
+                    filtered.sort(function(a, b) {
+                        return b.score - a.score;
+                    });
+                } else if ($scope.sortBy === 'recent') {
+                    filtered.sort(function(a, b) {
+                        var dateA = new Date(a.job.posted_date || 0);
+                        var dateB = new Date(b.job.posted_date || 0);
+                        return dateB - dateA;
+                    });
+                }
+
+                return filtered;
+            };
+
+            // Get Score Color
+            $scope.getScoreColor = function(score) {
+                if (score >= 90) return 'bg-green-500';
+                if (score >= 85) return 'bg-blue-500';
+                return 'bg-yellow-500';
+            };
+
+            // Get Score Badge Class
+            $scope.getScoreBadgeClass = function(score) {
+                if (score >= 90) return 'bg-green-100 text-green-800 border-green-300';
+                if (score >= 85) return 'bg-blue-100 text-blue-800 border-blue-300';
+                return 'bg-yellow-100 text-yellow-800 border-yellow-300';
+            };
+
+            // Format Date
+            $scope.formatDate = function(dateString) {
+                if (!dateString) return 'Recently';
+                var date = new Date(dateString);
+                var now = new Date();
+                var diffTime = Math.abs(now - date);
+                var diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                
+                if (diffDays === 0) return 'Today';
+                if (diffDays === 1) return 'Yesterday';
+                if (diffDays < 7) return diffDays + ' days ago';
+                if (diffDays < 30) return Math.floor(diffDays / 7) + ' weeks ago';
+                return date.toLocaleDateString();
+            };
+
+            // Initialize on load
+            $scope.init();
+        }]);
+    </script>
+</body>
+</html>

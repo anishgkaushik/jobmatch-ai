@@ -1,0 +1,499 @@
+2025-10-20 19:58:57,950 - __main__ - INFO - ETL Monitor initialized
+2025-10-20 19:58:57,950 - __main__ - INFO - JobMatch Scheduler initialized
+2025-10-20 19:58:57,951 - __main__ - INFO - [2025-10-20 19:58:57] ======================================================================
+2025-10-20 19:58:57,951 - __main__ - INFO - [2025-10-20 19:58:57] 🚀 JobMatch AI Scheduler v2.0 - Enhanced ETL Edition
+2025-10-20 19:58:57,951 - __main__ - INFO - [2025-10-20 19:58:57] ======================================================================
+2025-10-20 19:58:57,951 - __main__ - INFO - [2025-10-20 19:58:57] 
+⚙️  Configuration:
+2025-10-20 19:58:57,951 - __main__ - INFO - [2025-10-20 19:58:57]   Search interval: Every 60 minutes
+2025-10-20 19:58:57,951 - __main__ - INFO - [2025-10-20 19:58:57]   Score threshold: 85%
+2025-10-20 19:58:57,951 - __main__ - INFO - [2025-10-20 19:58:57]   Search query: 'developer'
+2025-10-20 19:58:57,951 - __main__ - INFO - [2025-10-20 19:58:57]   Email notifications: Disabled
+2025-10-20 19:58:57,951 - __main__ - INFO - [2025-10-20 19:58:57] 
+📊 ETL Pipeline Architecture:
+2025-10-20 19:58:57,951 - __main__ - INFO - [2025-10-20 19:58:57]   1. Job Data ETL: Extract → Transform → Load
+2025-10-20 19:58:57,951 - __main__ - INFO - [2025-10-20 19:58:57]   2. Matching ETL: Feature Engineering → Scoring → Ranking
+2025-10-20 19:58:57,951 - __main__ - INFO - [2025-10-20 19:58:57]   3. Notification Pipeline: Event Detection → Transform → Deliver
+2025-10-20 19:58:57,951 - __main__ - INFO - [2025-10-20 19:58:57] 
+🔍 Data Quality Features:
+2025-10-20 19:58:57,951 - __main__ - INFO - [2025-10-20 19:58:57]   ✓ Schema validation at each stage
+2025-10-20 19:58:57,951 - __main__ - INFO - [2025-10-20 19:58:57]   ✓ Deduplication in transformation layer
+2025-10-20 19:58:57,951 - __main__ - INFO - [2025-10-20 19:58:57]   ✓ Incremental data loading
+2025-10-20 19:58:57,951 - __main__ - INFO - [2025-10-20 19:58:57]   ✓ Change Data Capture (CDC)
+2025-10-20 19:58:57,951 - __main__ - INFO - [2025-10-20 19:58:57]   ✓ Data lineage tracking
+2025-10-20 19:58:57,951 - __main__ - INFO - [2025-10-20 19:58:57] 
+2025-10-20 19:58:57,951 - __main__ - INFO - [2025-10-20 19:58:57] ======================================================================
+2025-10-20 19:58:57,951 - __main__ - INFO - [2025-10-20 19:58:57] 🔄 Starting ETL Pipeline: Job Search & Matching
+2025-10-20 19:58:57,951 - __main__ - INFO - [2025-10-20 19:58:57] ======================================================================
+2025-10-20 19:58:57,962 - __main__ - ERROR - [2025-10-20 19:58:57] ❌ ERROR: Backend/ETL pipelines not healthy!
+2025-10-20 19:58:57,962 - __main__ - ERROR - Pipeline error recorded: Backend not healthy
+2025-10-20 20:58:58,138 - __main__ - INFO - [2025-10-20 20:58:58] ======================================================================
+2025-10-20 20:58:58,145 - __main__ - INFO - [2025-10-20 20:58:58] 🔄 Starting ETL Pipeline: Job Search & Matching
+2025-10-20 20:58:58,145 - __main__ - INFO - [2025-10-20 20:58:58] ======================================================================
+2025-10-20 20:58:58,201 - __main__ - ERROR - [2025-10-20 20:58:58] ❌ ERROR: Backend/ETL pipelines not healthy!
+2025-10-20 20:58:58,201 - __main__ - ERROR - Pipeline error recorded: Backend not healthy
+2025-10-20 20:58:58,201 - __main__ - INFO - [2025-10-20 20:58:58] 
+🏥 ETL Health Check: HEALTHY
+2025-10-20 20:58:58,202 - __main__ - INFO - [2025-10-20 20:58:58]   Success rate: 0.0%
+2025-10-20 20:58:58,202 - __main__ - INFO - [2025-10-20 20:58:58]   Recent errors: 2
+
+2025-10-20 21:58:58,538 - __main__ - INFO - [2025-10-20 21:58:58] ======================================================================
+2025-10-20 21:58:58,541 - __main__ - INFO - [2025-10-20 21:58:58] 🔄 Starting ETL Pipeline: Job Search & Matching
+2025-10-20 21:58:58,541 - __main__ - INFO - [2025-10-20 21:58:58] ======================================================================
+2025-10-20 21:58:58,579 - __main__ - ERROR - [2025-10-20 21:58:58] ❌ ERROR: Backend/ETL pipelines not healthy!
+2025-10-20 21:58:58,579 - __main__ - ERROR - Pipeline error recorded: Backend not healthy
+2025-10-20 21:58:58,579 - __main__ - INFO - [2025-10-20 21:58:58] 
+🏥 ETL Health Check: HEALTHY
+2025-10-20 21:58:58,580 - __main__ - INFO - [2025-10-20 21:58:58]   Success rate: 0.0%
+2025-10-20 21:58:58,580 - __main__ - INFO - [2025-10-20 21:58:58]   Recent errors: 3
+
+2025-10-20 22:23:44,797 - __main__ - INFO - [2025-10-20 22:23:44] 
+======================================================================
+2025-10-20 22:23:44,802 - __main__ - INFO - [2025-10-20 22:23:44] 👋 Scheduler stopped by user
+2025-10-20 22:23:44,802 - __main__ - INFO - [2025-10-20 22:23:44] ======================================================================
+2025-10-20 22:23:44,802 - __main__ - INFO - [2025-10-20 22:23:44] 
+======================================================================
+2025-10-20 22:23:44,802 - __main__ - INFO - [2025-10-20 22:23:44] 📊 COMPREHENSIVE STATISTICS
+2025-10-20 22:23:44,802 - __main__ - INFO - [2025-10-20 22:23:44] ======================================================================
+2025-10-20 22:23:44,803 - __main__ - INFO - [2025-10-20 22:23:44] 
+🎯 Job Search Statistics:
+2025-10-20 22:23:44,803 - __main__ - INFO - [2025-10-20 22:23:44]   Total jobs searched: 0
+2025-10-20 22:23:44,803 - __main__ - INFO - [2025-10-20 22:23:44]   High matches found: 0
+2025-10-20 22:23:44,803 - __main__ - INFO - [2025-10-20 22:23:44]   Notifications sent: 0
+2025-10-20 22:23:44,804 - __main__ - INFO - [2025-10-20 22:23:44] 
+🔧 ETL Pipeline Health:
+2025-10-20 22:23:44,804 - __main__ - INFO - [2025-10-20 22:23:44]   Status: HEALTHY
+2025-10-20 22:23:44,804 - __main__ - INFO - [2025-10-20 22:23:44]   Total pipeline runs: 0
+2025-10-20 22:23:44,804 - __main__ - INFO - [2025-10-20 22:23:44]   Recent errors (24h): 3
+2025-10-20 22:23:44,804 - __main__ - INFO - [2025-10-20 22:23:44] 
+⚡ Performance Metrics:
+2025-10-20 22:23:44,805 - __main__ - INFO - [2025-10-20 22:23:44]   Avg extraction time: 0.00s
+2025-10-20 22:23:44,805 - __main__ - INFO - [2025-10-20 22:23:44]   Avg matching time: 0.00s
+2025-10-20 22:23:44,805 - __main__ - INFO - [2025-10-20 22:23:44]   Total jobs processed: 0
+2025-10-20 22:23:44,805 - __main__ - INFO - [2025-10-20 22:23:44]   Success rate: 0.0%
+2025-10-20 22:23:44,806 - __main__ - INFO - [2025-10-20 22:23:44] ======================================================================
+
+2025-10-20 22:24:06,377 - __main__ - INFO - ETL Monitor initialized
+2025-10-20 22:24:06,377 - __main__ - INFO - JobMatch Scheduler initialized
+2025-10-20 22:24:06,377 - __main__ - INFO - [2025-10-20 22:24:06] ======================================================================
+2025-10-20 22:24:06,377 - __main__ - INFO - [2025-10-20 22:24:06] 🚀 JobMatch AI Scheduler v2.0 - Enhanced ETL Edition
+2025-10-20 22:24:06,377 - __main__ - INFO - [2025-10-20 22:24:06] ======================================================================
+2025-10-20 22:24:06,377 - __main__ - INFO - [2025-10-20 22:24:06] 
+⚙️  Configuration:
+2025-10-20 22:24:06,377 - __main__ - INFO - [2025-10-20 22:24:06]   Search interval: Every 60 minutes
+2025-10-20 22:24:06,377 - __main__ - INFO - [2025-10-20 22:24:06]   Score threshold: 85%
+2025-10-20 22:24:06,377 - __main__ - INFO - [2025-10-20 22:24:06]   Search query: 'developer'
+2025-10-20 22:24:06,377 - __main__ - INFO - [2025-10-20 22:24:06]   Email notifications: Disabled
+2025-10-20 22:24:06,377 - __main__ - INFO - [2025-10-20 22:24:06] 
+📊 ETL Pipeline Architecture:
+2025-10-20 22:24:06,377 - __main__ - INFO - [2025-10-20 22:24:06]   1. Job Data ETL: Extract → Transform → Load
+2025-10-20 22:24:06,377 - __main__ - INFO - [2025-10-20 22:24:06]   2. Matching ETL: Feature Engineering → Scoring → Ranking
+2025-10-20 22:24:06,377 - __main__ - INFO - [2025-10-20 22:24:06]   3. Notification Pipeline: Event Detection → Transform → Deliver
+2025-10-20 22:24:06,377 - __main__ - INFO - [2025-10-20 22:24:06] 
+🔍 Data Quality Features:
+2025-10-20 22:24:06,377 - __main__ - INFO - [2025-10-20 22:24:06]   ✓ Schema validation at each stage
+2025-10-20 22:24:06,377 - __main__ - INFO - [2025-10-20 22:24:06]   ✓ Deduplication in transformation layer
+2025-10-20 22:24:06,377 - __main__ - INFO - [2025-10-20 22:24:06]   ✓ Incremental data loading
+2025-10-20 22:24:06,377 - __main__ - INFO - [2025-10-20 22:24:06]   ✓ Change Data Capture (CDC)
+2025-10-20 22:24:06,377 - __main__ - INFO - [2025-10-20 22:24:06]   ✓ Data lineage tracking
+2025-10-20 22:24:06,377 - __main__ - INFO - [2025-10-20 22:24:06] 
+2025-10-20 22:24:06,377 - __main__ - INFO - [2025-10-20 22:24:06] ======================================================================
+2025-10-20 22:24:06,377 - __main__ - INFO - [2025-10-20 22:24:06] 🔄 Starting ETL Pipeline: Job Search & Matching
+2025-10-20 22:24:06,377 - __main__ - INFO - [2025-10-20 22:24:06] ======================================================================
+2025-10-20 22:24:06,402 - __main__ - ERROR - [2025-10-20 22:24:06] ❌ ERROR: Backend/ETL pipelines not healthy!
+2025-10-20 22:24:06,402 - __main__ - ERROR - Pipeline error recorded: Backend not healthy
+2025-10-20 22:24:09,110 - __main__ - INFO - [2025-10-20 22:24:09] 
+======================================================================
+2025-10-20 22:24:09,110 - __main__ - INFO - [2025-10-20 22:24:09] 👋 Scheduler stopped by user
+2025-10-20 22:24:09,110 - __main__ - INFO - [2025-10-20 22:24:09] ======================================================================
+2025-10-20 22:24:09,111 - __main__ - INFO - [2025-10-20 22:24:09] 
+======================================================================
+2025-10-20 22:24:09,111 - __main__ - INFO - [2025-10-20 22:24:09] 📊 COMPREHENSIVE STATISTICS
+2025-10-20 22:24:09,111 - __main__ - INFO - [2025-10-20 22:24:09] ======================================================================
+2025-10-20 22:24:09,111 - __main__ - INFO - [2025-10-20 22:24:09] 
+🎯 Job Search Statistics:
+2025-10-20 22:24:09,111 - __main__ - INFO - [2025-10-20 22:24:09]   Total jobs searched: 0
+2025-10-20 22:24:09,111 - __main__ - INFO - [2025-10-20 22:24:09]   High matches found: 0
+2025-10-20 22:24:09,113 - __main__ - INFO - [2025-10-20 22:24:09]   Notifications sent: 0
+2025-10-20 22:24:09,114 - __main__ - INFO - [2025-10-20 22:24:09] 
+🔧 ETL Pipeline Health:
+2025-10-20 22:24:09,114 - __main__ - INFO - [2025-10-20 22:24:09]   Status: HEALTHY
+2025-10-20 22:24:09,114 - __main__ - INFO - [2025-10-20 22:24:09]   Total pipeline runs: 0
+2025-10-20 22:24:09,114 - __main__ - INFO - [2025-10-20 22:24:09]   Recent errors (24h): 1
+2025-10-20 22:24:09,114 - __main__ - INFO - [2025-10-20 22:24:09] 
+⚡ Performance Metrics:
+2025-10-20 22:24:09,114 - __main__ - INFO - [2025-10-20 22:24:09]   Avg extraction time: 0.00s
+2025-10-20 22:24:09,114 - __main__ - INFO - [2025-10-20 22:24:09]   Avg matching time: 0.00s
+2025-10-20 22:24:09,114 - __main__ - INFO - [2025-10-20 22:24:09]   Total jobs processed: 0
+2025-10-20 22:24:09,114 - __main__ - INFO - [2025-10-20 22:24:09]   Success rate: 0.0%
+2025-10-20 22:24:09,114 - __main__ - INFO - [2025-10-20 22:24:09] ======================================================================
+
+2025-10-20 22:39:44,271 - __main__ - INFO - ETL Monitor initialized
+2025-10-20 22:39:44,271 - __main__ - INFO - JobMatch Scheduler initialized
+2025-10-20 22:39:44,271 - __main__ - INFO - [2025-10-20 22:39:44] ======================================================================
+2025-10-20 22:39:44,271 - __main__ - INFO - [2025-10-20 22:39:44] 🚀 JobMatch AI Scheduler v2.0 - Enhanced ETL Edition
+2025-10-20 22:39:44,271 - __main__ - INFO - [2025-10-20 22:39:44] ======================================================================
+2025-10-20 22:39:44,271 - __main__ - INFO - [2025-10-20 22:39:44] 
+⚙️  Configuration:
+2025-10-20 22:39:44,271 - __main__ - INFO - [2025-10-20 22:39:44]   Search interval: Every 60 minutes
+2025-10-20 22:39:44,271 - __main__ - INFO - [2025-10-20 22:39:44]   Score threshold: 85%
+2025-10-20 22:39:44,271 - __main__ - INFO - [2025-10-20 22:39:44]   Search query: 'developer'
+2025-10-20 22:39:44,271 - __main__ - INFO - [2025-10-20 22:39:44]   Email notifications: Disabled
+2025-10-20 22:39:44,271 - __main__ - INFO - [2025-10-20 22:39:44] 
+📊 ETL Pipeline Architecture:
+2025-10-20 22:39:44,271 - __main__ - INFO - [2025-10-20 22:39:44]   1. Job Data ETL: Extract → Transform → Load
+2025-10-20 22:39:44,271 - __main__ - INFO - [2025-10-20 22:39:44]   2. Matching ETL: Feature Engineering → Scoring → Ranking
+2025-10-20 22:39:44,271 - __main__ - INFO - [2025-10-20 22:39:44]   3. Notification Pipeline: Event Detection → Transform → Deliver
+2025-10-20 22:39:44,271 - __main__ - INFO - [2025-10-20 22:39:44] 
+🔍 Data Quality Features:
+2025-10-20 22:39:44,271 - __main__ - INFO - [2025-10-20 22:39:44]   ✓ Schema validation at each stage
+2025-10-20 22:39:44,271 - __main__ - INFO - [2025-10-20 22:39:44]   ✓ Deduplication in transformation layer
+2025-10-20 22:39:44,271 - __main__ - INFO - [2025-10-20 22:39:44]   ✓ Incremental data loading
+2025-10-20 22:39:44,271 - __main__ - INFO - [2025-10-20 22:39:44]   ✓ Change Data Capture (CDC)
+2025-10-20 22:39:44,271 - __main__ - INFO - [2025-10-20 22:39:44]   ✓ Data lineage tracking
+2025-10-20 22:39:44,272 - __main__ - INFO - [2025-10-20 22:39:44] 
+2025-10-20 22:39:44,272 - __main__ - INFO - [2025-10-20 22:39:44] ======================================================================
+2025-10-20 22:39:44,272 - __main__ - INFO - [2025-10-20 22:39:44] 🔄 Starting ETL Pipeline: Job Search & Matching
+2025-10-20 22:39:44,272 - __main__ - INFO - [2025-10-20 22:39:44] ======================================================================
+2025-10-20 22:39:44,296 - __main__ - ERROR - [2025-10-20 22:39:44] ❌ ERROR: Backend/ETL pipelines not healthy!
+2025-10-20 22:39:44,296 - __main__ - ERROR - Pipeline error recorded: Backend not healthy
+2025-10-20 22:40:00,721 - __main__ - INFO - [2025-10-20 22:40:00] 
+======================================================================
+2025-10-20 22:40:00,723 - __main__ - INFO - [2025-10-20 22:40:00] 👋 Scheduler stopped by user
+2025-10-20 22:40:00,723 - __main__ - INFO - [2025-10-20 22:40:00] ======================================================================
+2025-10-20 22:40:00,723 - __main__ - INFO - [2025-10-20 22:40:00] 
+======================================================================
+2025-10-20 22:40:00,723 - __main__ - INFO - [2025-10-20 22:40:00] 📊 COMPREHENSIVE STATISTICS
+2025-10-20 22:40:00,723 - __main__ - INFO - [2025-10-20 22:40:00] ======================================================================
+2025-10-20 22:40:00,723 - __main__ - INFO - [2025-10-20 22:40:00] 
+🎯 Job Search Statistics:
+2025-10-20 22:40:00,723 - __main__ - INFO - [2025-10-20 22:40:00]   Total jobs searched: 0
+2025-10-20 22:40:00,724 - __main__ - INFO - [2025-10-20 22:40:00]   High matches found: 0
+2025-10-20 22:40:00,724 - __main__ - INFO - [2025-10-20 22:40:00]   Notifications sent: 0
+2025-10-20 22:40:00,724 - __main__ - INFO - [2025-10-20 22:40:00] 
+🔧 ETL Pipeline Health:
+2025-10-20 22:40:00,724 - __main__ - INFO - [2025-10-20 22:40:00]   Status: HEALTHY
+2025-10-20 22:40:00,724 - __main__ - INFO - [2025-10-20 22:40:00]   Total pipeline runs: 0
+2025-10-20 22:40:00,724 - __main__ - INFO - [2025-10-20 22:40:00]   Recent errors (24h): 1
+2025-10-20 22:40:00,724 - __main__ - INFO - [2025-10-20 22:40:00] 
+⚡ Performance Metrics:
+2025-10-20 22:40:00,725 - __main__ - INFO - [2025-10-20 22:40:00]   Avg extraction time: 0.00s
+2025-10-20 22:40:00,725 - __main__ - INFO - [2025-10-20 22:40:00]   Avg matching time: 0.00s
+2025-10-20 22:40:00,725 - __main__ - INFO - [2025-10-20 22:40:00]   Total jobs processed: 0
+2025-10-20 22:40:00,725 - __main__ - INFO - [2025-10-20 22:40:00]   Success rate: 0.0%
+2025-10-20 22:40:00,725 - __main__ - INFO - [2025-10-20 22:40:00] ======================================================================
+
+2025-10-20 23:04:18,361 - __main__ - INFO - ETL Monitor initialized
+2025-10-20 23:04:18,361 - __main__ - INFO - JobMatch Scheduler initialized
+2025-10-20 23:04:18,361 - __main__ - INFO - [2025-10-20 23:04:18] ======================================================================
+2025-10-20 23:04:18,361 - __main__ - INFO - [2025-10-20 23:04:18] 🚀 JobMatch AI Scheduler v2.0 - Enhanced ETL Edition
+2025-10-20 23:04:18,361 - __main__ - INFO - [2025-10-20 23:04:18] ======================================================================
+2025-10-20 23:04:18,361 - __main__ - INFO - [2025-10-20 23:04:18] 
+⚙️  Configuration:
+2025-10-20 23:04:18,361 - __main__ - INFO - [2025-10-20 23:04:18]   Search interval: Every 60 minutes
+2025-10-20 23:04:18,361 - __main__ - INFO - [2025-10-20 23:04:18]   Score threshold: 85%
+2025-10-20 23:04:18,361 - __main__ - INFO - [2025-10-20 23:04:18]   Search query: 'developer'
+2025-10-20 23:04:18,361 - __main__ - INFO - [2025-10-20 23:04:18]   Email notifications: Disabled
+2025-10-20 23:04:18,361 - __main__ - INFO - [2025-10-20 23:04:18] 
+📊 ETL Pipeline Architecture:
+2025-10-20 23:04:18,361 - __main__ - INFO - [2025-10-20 23:04:18]   1. Job Data ETL: Extract → Transform → Load
+2025-10-20 23:04:18,361 - __main__ - INFO - [2025-10-20 23:04:18]   2. Matching ETL: Feature Engineering → Scoring → Ranking
+2025-10-20 23:04:18,361 - __main__ - INFO - [2025-10-20 23:04:18]   3. Notification Pipeline: Event Detection → Transform → Deliver
+2025-10-20 23:04:18,361 - __main__ - INFO - [2025-10-20 23:04:18] 
+🔍 Data Quality Features:
+2025-10-20 23:04:18,363 - __main__ - INFO - [2025-10-20 23:04:18]   ✓ Schema validation at each stage
+2025-10-20 23:04:18,363 - __main__ - INFO - [2025-10-20 23:04:18]   ✓ Deduplication in transformation layer
+2025-10-20 23:04:18,363 - __main__ - INFO - [2025-10-20 23:04:18]   ✓ Incremental data loading
+2025-10-20 23:04:18,363 - __main__ - INFO - [2025-10-20 23:04:18]   ✓ Change Data Capture (CDC)
+2025-10-20 23:04:18,363 - __main__ - INFO - [2025-10-20 23:04:18]   ✓ Data lineage tracking
+2025-10-20 23:04:18,363 - __main__ - INFO - [2025-10-20 23:04:18] 
+2025-10-20 23:04:18,363 - __main__ - INFO - [2025-10-20 23:04:18] ======================================================================
+2025-10-20 23:04:18,363 - __main__ - INFO - [2025-10-20 23:04:18] 🔄 Starting ETL Pipeline: Job Search & Matching
+2025-10-20 23:04:18,363 - __main__ - INFO - [2025-10-20 23:04:18] ======================================================================
+2025-10-20 23:04:18,377 - __main__ - ERROR - [2025-10-20 23:04:18] ❌ ERROR: Backend/ETL pipelines not healthy!
+2025-10-20 23:04:18,377 - __main__ - ERROR - Pipeline error recorded: Backend not healthy
+2025-10-20 23:06:59,222 - __main__ - INFO - [2025-10-20 23:06:59] 
+======================================================================
+2025-10-20 23:06:59,224 - __main__ - INFO - [2025-10-20 23:06:59] 👋 Scheduler stopped by user
+2025-10-20 23:06:59,224 - __main__ - INFO - [2025-10-20 23:06:59] ======================================================================
+2025-10-20 23:06:59,224 - __main__ - INFO - [2025-10-20 23:06:59] 
+======================================================================
+2025-10-20 23:06:59,225 - __main__ - INFO - [2025-10-20 23:06:59] 📊 COMPREHENSIVE STATISTICS
+2025-10-20 23:06:59,225 - __main__ - INFO - [2025-10-20 23:06:59] ======================================================================
+2025-10-20 23:06:59,225 - __main__ - INFO - [2025-10-20 23:06:59] 
+🎯 Job Search Statistics:
+2025-10-20 23:06:59,225 - __main__ - INFO - [2025-10-20 23:06:59]   Total jobs searched: 0
+2025-10-20 23:06:59,225 - __main__ - INFO - [2025-10-20 23:06:59]   High matches found: 0
+2025-10-20 23:06:59,225 - __main__ - INFO - [2025-10-20 23:06:59]   Notifications sent: 0
+2025-10-20 23:06:59,225 - __main__ - INFO - [2025-10-20 23:06:59] 
+🔧 ETL Pipeline Health:
+2025-10-20 23:06:59,226 - __main__ - INFO - [2025-10-20 23:06:59]   Status: HEALTHY
+2025-10-20 23:06:59,226 - __main__ - INFO - [2025-10-20 23:06:59]   Total pipeline runs: 0
+2025-10-20 23:06:59,226 - __main__ - INFO - [2025-10-20 23:06:59]   Recent errors (24h): 1
+2025-10-20 23:06:59,226 - __main__ - INFO - [2025-10-20 23:06:59] 
+⚡ Performance Metrics:
+2025-10-20 23:06:59,226 - __main__ - INFO - [2025-10-20 23:06:59]   Avg extraction time: 0.00s
+2025-10-20 23:06:59,226 - __main__ - INFO - [2025-10-20 23:06:59]   Avg matching time: 0.00s
+2025-10-20 23:06:59,226 - __main__ - INFO - [2025-10-20 23:06:59]   Total jobs processed: 0
+2025-10-20 23:06:59,226 - __main__ - INFO - [2025-10-20 23:06:59]   Success rate: 0.0%
+2025-10-20 23:06:59,226 - __main__ - INFO - [2025-10-20 23:06:59] ======================================================================
+
+2025-10-20 23:09:46,523 - __main__ - INFO - ETL Monitor initialized
+2025-10-20 23:09:46,523 - __main__ - INFO - JobMatch Scheduler initialized
+2025-10-20 23:09:46,523 - __main__ - INFO - [2025-10-20 23:09:46] ======================================================================
+2025-10-20 23:09:46,523 - __main__ - INFO - [2025-10-20 23:09:46] 🚀 JobMatch AI Scheduler v2.0 - Enhanced ETL Edition
+2025-10-20 23:09:46,523 - __main__ - INFO - [2025-10-20 23:09:46] ======================================================================
+2025-10-20 23:09:46,523 - __main__ - INFO - [2025-10-20 23:09:46] 
+⚙️  Configuration:
+2025-10-20 23:09:46,523 - __main__ - INFO - [2025-10-20 23:09:46]   Search interval: Every 60 minutes
+2025-10-20 23:09:46,523 - __main__ - INFO - [2025-10-20 23:09:46]   Score threshold: 85%
+2025-10-20 23:09:46,523 - __main__ - INFO - [2025-10-20 23:09:46]   Search query: 'developer'
+2025-10-20 23:09:46,523 - __main__ - INFO - [2025-10-20 23:09:46]   Email notifications: Disabled
+2025-10-20 23:09:46,523 - __main__ - INFO - [2025-10-20 23:09:46] 
+📊 ETL Pipeline Architecture:
+2025-10-20 23:09:46,523 - __main__ - INFO - [2025-10-20 23:09:46]   1. Job Data ETL: Extract → Transform → Load
+2025-10-20 23:09:46,523 - __main__ - INFO - [2025-10-20 23:09:46]   2. Matching ETL: Feature Engineering → Scoring → Ranking
+2025-10-20 23:09:46,523 - __main__ - INFO - [2025-10-20 23:09:46]   3. Notification Pipeline: Event Detection → Transform → Deliver
+2025-10-20 23:09:46,523 - __main__ - INFO - [2025-10-20 23:09:46] 
+🔍 Data Quality Features:
+2025-10-20 23:09:46,523 - __main__ - INFO - [2025-10-20 23:09:46]   ✓ Schema validation at each stage
+2025-10-20 23:09:46,523 - __main__ - INFO - [2025-10-20 23:09:46]   ✓ Deduplication in transformation layer
+2025-10-20 23:09:46,523 - __main__ - INFO - [2025-10-20 23:09:46]   ✓ Incremental data loading
+2025-10-20 23:09:46,523 - __main__ - INFO - [2025-10-20 23:09:46]   ✓ Change Data Capture (CDC)
+2025-10-20 23:09:46,523 - __main__ - INFO - [2025-10-20 23:09:46]   ✓ Data lineage tracking
+2025-10-20 23:09:46,523 - __main__ - INFO - [2025-10-20 23:09:46] 
+2025-10-20 23:09:46,523 - __main__ - INFO - [2025-10-20 23:09:46] ======================================================================
+2025-10-20 23:09:46,523 - __main__ - INFO - [2025-10-20 23:09:46] 🔄 Starting ETL Pipeline: Job Search & Matching
+2025-10-20 23:09:46,524 - __main__ - INFO - [2025-10-20 23:09:46] ======================================================================
+2025-10-20 23:09:46,524 - __main__ - INFO - [2025-10-20 23:09:46] Checking backend health at: http://localhost:5000/health
+2025-10-20 23:09:46,533 - __main__ - ERROR - [2025-10-20 23:09:46] Health endpoint returned status: 403
+2025-10-20 23:09:46,533 - __main__ - ERROR - [2025-10-20 23:09:46] ❌ ERROR: Backend/ETL pipelines not healthy!
+2025-10-20 23:09:46,533 - __main__ - ERROR - Pipeline error recorded: Backend not healthy
+2025-10-20 23:11:58,225 - __main__ - INFO - ETL Monitor initialized
+2025-10-20 23:11:58,225 - __main__ - INFO - JobMatch Scheduler initialized
+2025-10-20 23:11:58,225 - __main__ - INFO - [2025-10-20 23:11:58] ======================================================================
+2025-10-20 23:11:58,225 - __main__ - INFO - [2025-10-20 23:11:58] 🚀 JobMatch AI Scheduler v2.0 - Enhanced ETL Edition
+2025-10-20 23:11:58,225 - __main__ - INFO - [2025-10-20 23:11:58] ======================================================================
+2025-10-20 23:11:58,225 - __main__ - INFO - [2025-10-20 23:11:58] 
+⚙️  Configuration:
+2025-10-20 23:11:58,225 - __main__ - INFO - [2025-10-20 23:11:58]   Search interval: Every 60 minutes
+2025-10-20 23:11:58,225 - __main__ - INFO - [2025-10-20 23:11:58]   Score threshold: 85%
+2025-10-20 23:11:58,225 - __main__ - INFO - [2025-10-20 23:11:58]   Search query: 'developer'
+2025-10-20 23:11:58,225 - __main__ - INFO - [2025-10-20 23:11:58]   Email notifications: Disabled
+2025-10-20 23:11:58,225 - __main__ - INFO - [2025-10-20 23:11:58] 
+📊 ETL Pipeline Architecture:
+2025-10-20 23:11:58,225 - __main__ - INFO - [2025-10-20 23:11:58]   1. Job Data ETL: Extract → Transform → Load
+2025-10-20 23:11:58,225 - __main__ - INFO - [2025-10-20 23:11:58]   2. Matching ETL: Feature Engineering → Scoring → Ranking
+2025-10-20 23:11:58,225 - __main__ - INFO - [2025-10-20 23:11:58]   3. Notification Pipeline: Event Detection → Transform → Deliver
+2025-10-20 23:11:58,225 - __main__ - INFO - [2025-10-20 23:11:58] 
+🔍 Data Quality Features:
+2025-10-20 23:11:58,225 - __main__ - INFO - [2025-10-20 23:11:58]   ✓ Schema validation at each stage
+2025-10-20 23:11:58,225 - __main__ - INFO - [2025-10-20 23:11:58]   ✓ Deduplication in transformation layer
+2025-10-20 23:11:58,225 - __main__ - INFO - [2025-10-20 23:11:58]   ✓ Incremental data loading
+2025-10-20 23:11:58,225 - __main__ - INFO - [2025-10-20 23:11:58]   ✓ Change Data Capture (CDC)
+2025-10-20 23:11:58,225 - __main__ - INFO - [2025-10-20 23:11:58]   ✓ Data lineage tracking
+2025-10-20 23:11:58,225 - __main__ - INFO - [2025-10-20 23:11:58] 
+2025-10-20 23:11:58,225 - __main__ - INFO - [2025-10-20 23:11:58] ======================================================================
+2025-10-20 23:11:58,226 - __main__ - INFO - [2025-10-20 23:11:58] 🔄 Starting ETL Pipeline: Job Search & Matching
+2025-10-20 23:11:58,226 - __main__ - INFO - [2025-10-20 23:11:58] ======================================================================
+2025-10-20 23:11:58,226 - __main__ - INFO - [2025-10-20 23:11:58] Checking backend health at: http://localhost:5050/health
+2025-10-20 23:11:58,232 - __main__ - INFO - [2025-10-20 23:11:58] ✓ Backend health check passed
+2025-10-20 23:11:58,233 - __main__ - INFO - [2025-10-20 23:11:58] ✓ Pipeline status: healthy
+2025-10-20 23:11:58,234 - __main__ - INFO - [2025-10-20 23:11:58] 
+📥 Phase 1: Job Data ETL Pipeline
+2025-10-20 23:11:58,234 - __main__ - INFO - [2025-10-20 23:11:58]   → Extracting from multiple sources...
+2025-10-20 23:11:58,235 - __main__ - ERROR - [2025-10-20 23:11:58] ❌ ERROR: Resume not uploaded. Please upload your resume first.
+2025-10-20 23:11:58,235 - __main__ - ERROR - Pipeline error recorded: Resume not uploaded
+2025-10-20 23:11:58,235 - __main__ - INFO - [2025-10-20 23:11:58] 
+======================================================================
+2025-10-20 23:11:58,235 - __main__ - INFO - [2025-10-20 23:11:58] 📈 ETL Pipeline Summary:
+2025-10-20 23:11:58,235 - __main__ - INFO - [2025-10-20 23:11:58]   Total Time: 0.01s
+2025-10-20 23:11:58,235 - __main__ - INFO - [2025-10-20 23:11:58]   Extraction: 0.00s
+2025-10-20 23:11:58,235 - __main__ - INFO - [2025-10-20 23:11:58]   Matching: 0.00s
+2025-10-20 23:11:58,235 - __main__ - INFO - [2025-10-20 23:11:58]   Jobs Processed: 0
+2025-10-20 23:11:58,235 - __main__ - INFO - [2025-10-20 23:11:58]   Matches Found: 0
+2025-10-20 23:11:58,236 - __main__ - INFO - [2025-10-20 23:11:58] ======================================================================
+2025-10-20 23:11:58,236 - __main__ - INFO - [2025-10-20 23:11:58] ⏰ Next ETL run scheduled in 60 minutes
+
+2025-10-20 23:12:57,047 - __main__ - INFO - ETL Monitor initialized
+2025-10-20 23:12:57,048 - __main__ - INFO - JobMatch Scheduler initialized
+2025-10-20 23:12:57,048 - __main__ - INFO - [2025-10-20 23:12:57] ======================================================================
+2025-10-20 23:12:57,048 - __main__ - INFO - [2025-10-20 23:12:57] 🚀 JobMatch AI Scheduler v2.0 - Enhanced ETL Edition
+2025-10-20 23:12:57,048 - __main__ - INFO - [2025-10-20 23:12:57] ======================================================================
+2025-10-20 23:12:57,048 - __main__ - INFO - [2025-10-20 23:12:57] 
+⚙️  Configuration:
+2025-10-20 23:12:57,048 - __main__ - INFO - [2025-10-20 23:12:57]   Search interval: Every 60 minutes
+2025-10-20 23:12:57,048 - __main__ - INFO - [2025-10-20 23:12:57]   Score threshold: 85%
+2025-10-20 23:12:57,048 - __main__ - INFO - [2025-10-20 23:12:57]   Search query: 'developer'
+2025-10-20 23:12:57,048 - __main__ - INFO - [2025-10-20 23:12:57]   Email notifications: Disabled
+2025-10-20 23:12:57,048 - __main__ - INFO - [2025-10-20 23:12:57] 
+📊 ETL Pipeline Architecture:
+2025-10-20 23:12:57,048 - __main__ - INFO - [2025-10-20 23:12:57]   1. Job Data ETL: Extract → Transform → Load
+2025-10-20 23:12:57,048 - __main__ - INFO - [2025-10-20 23:12:57]   2. Matching ETL: Feature Engineering → Scoring → Ranking
+2025-10-20 23:12:57,048 - __main__ - INFO - [2025-10-20 23:12:57]   3. Notification Pipeline: Event Detection → Transform → Deliver
+2025-10-20 23:12:57,048 - __main__ - INFO - [2025-10-20 23:12:57] 
+🔍 Data Quality Features:
+2025-10-20 23:12:57,048 - __main__ - INFO - [2025-10-20 23:12:57]   ✓ Schema validation at each stage
+2025-10-20 23:12:57,048 - __main__ - INFO - [2025-10-20 23:12:57]   ✓ Deduplication in transformation layer
+2025-10-20 23:12:57,048 - __main__ - INFO - [2025-10-20 23:12:57]   ✓ Incremental data loading
+2025-10-20 23:12:57,048 - __main__ - INFO - [2025-10-20 23:12:57]   ✓ Change Data Capture (CDC)
+2025-10-20 23:12:57,048 - __main__ - INFO - [2025-10-20 23:12:57]   ✓ Data lineage tracking
+2025-10-20 23:12:57,048 - __main__ - INFO - [2025-10-20 23:12:57] 
+2025-10-20 23:12:57,048 - __main__ - INFO - [2025-10-20 23:12:57] ======================================================================
+2025-10-20 23:12:57,048 - __main__ - INFO - [2025-10-20 23:12:57] 🔄 Starting ETL Pipeline: Job Search & Matching
+2025-10-20 23:12:57,048 - __main__ - INFO - [2025-10-20 23:12:57] ======================================================================
+2025-10-20 23:12:57,048 - __main__ - INFO - [2025-10-20 23:12:57] Checking backend health at: http://localhost:5050/health
+2025-10-20 23:12:57,057 - __main__ - INFO - [2025-10-20 23:12:57] ✓ Backend health check passed
+2025-10-20 23:12:57,059 - __main__ - INFO - [2025-10-20 23:12:57] ✓ Pipeline status: healthy
+2025-10-20 23:12:57,059 - __main__ - INFO - [2025-10-20 23:12:57] 
+📥 Phase 1: Job Data ETL Pipeline
+2025-10-20 23:12:57,059 - __main__ - INFO - [2025-10-20 23:12:57]   → Extracting from multiple sources...
+2025-10-20 23:12:57,061 - __main__ - ERROR - [2025-10-20 23:12:57] ❌ ERROR: Resume not uploaded. Please upload your resume first.
+2025-10-20 23:12:57,061 - __main__ - ERROR - Pipeline error recorded: Resume not uploaded
+2025-10-20 23:12:57,061 - __main__ - INFO - [2025-10-20 23:12:57] 
+======================================================================
+2025-10-20 23:12:57,061 - __main__ - INFO - [2025-10-20 23:12:57] 📈 ETL Pipeline Summary:
+2025-10-20 23:12:57,061 - __main__ - INFO - [2025-10-20 23:12:57]   Total Time: 0.01s
+2025-10-20 23:12:57,061 - __main__ - INFO - [2025-10-20 23:12:57]   Extraction: 0.00s
+2025-10-20 23:12:57,061 - __main__ - INFO - [2025-10-20 23:12:57]   Matching: 0.00s
+2025-10-20 23:12:57,061 - __main__ - INFO - [2025-10-20 23:12:57]   Jobs Processed: 0
+2025-10-20 23:12:57,061 - __main__ - INFO - [2025-10-20 23:12:57]   Matches Found: 0
+2025-10-20 23:12:57,061 - __main__ - INFO - [2025-10-20 23:12:57] ======================================================================
+2025-10-20 23:12:57,061 - __main__ - INFO - [2025-10-20 23:12:57] ⏰ Next ETL run scheduled in 60 minutes
+
+2025-10-21 09:09:19,298 - __main__ - INFO - ETL Monitor initialized
+2025-10-21 09:09:19,299 - __main__ - INFO - JobMatch Scheduler initialized
+2025-10-21 09:09:19,299 - __main__ - INFO - [2025-10-21 09:09:19] ======================================================================
+2025-10-21 09:09:19,299 - __main__ - INFO - [2025-10-21 09:09:19] 🚀 JobMatch AI Scheduler v2.0 - Enhanced ETL Edition
+2025-10-21 09:09:19,299 - __main__ - INFO - [2025-10-21 09:09:19] ======================================================================
+2025-10-21 09:09:19,299 - __main__ - INFO - [2025-10-21 09:09:19] 
+⚙️  Configuration:
+2025-10-21 09:09:19,299 - __main__ - INFO - [2025-10-21 09:09:19]   Search interval: Every 60 minutes
+2025-10-21 09:09:19,299 - __main__ - INFO - [2025-10-21 09:09:19]   Score threshold: 85%
+2025-10-21 09:09:19,299 - __main__ - INFO - [2025-10-21 09:09:19]   Search query: 'developer'
+2025-10-21 09:09:19,299 - __main__ - INFO - [2025-10-21 09:09:19]   Email notifications: Disabled
+2025-10-21 09:09:19,299 - __main__ - INFO - [2025-10-21 09:09:19] 
+📊 ETL Pipeline Architecture:
+2025-10-21 09:09:19,299 - __main__ - INFO - [2025-10-21 09:09:19]   1. Job Data ETL: Extract → Transform → Load
+2025-10-21 09:09:19,300 - __main__ - INFO - [2025-10-21 09:09:19]   2. Matching ETL: Feature Engineering → Scoring → Ranking
+2025-10-21 09:09:19,300 - __main__ - INFO - [2025-10-21 09:09:19]   3. Notification Pipeline: Event Detection → Transform → Deliver
+2025-10-21 09:09:19,300 - __main__ - INFO - [2025-10-21 09:09:19] 
+🔍 Data Quality Features:
+2025-10-21 09:09:19,300 - __main__ - INFO - [2025-10-21 09:09:19]   ✓ Schema validation at each stage
+2025-10-21 09:09:19,300 - __main__ - INFO - [2025-10-21 09:09:19]   ✓ Deduplication in transformation layer
+2025-10-21 09:09:19,300 - __main__ - INFO - [2025-10-21 09:09:19]   ✓ Incremental data loading
+2025-10-21 09:09:19,300 - __main__ - INFO - [2025-10-21 09:09:19]   ✓ Change Data Capture (CDC)
+2025-10-21 09:09:19,300 - __main__ - INFO - [2025-10-21 09:09:19]   ✓ Data lineage tracking
+2025-10-21 09:09:19,300 - __main__ - INFO - [2025-10-21 09:09:19] 
+2025-10-21 09:09:19,300 - __main__ - INFO - [2025-10-21 09:09:19] ======================================================================
+2025-10-21 09:09:19,300 - __main__ - INFO - [2025-10-21 09:09:19] 🔄 Starting ETL Pipeline: Job Search & Matching
+2025-10-21 09:09:19,300 - __main__ - INFO - [2025-10-21 09:09:19] ======================================================================
+2025-10-21 09:09:19,300 - __main__ - INFO - [2025-10-21 09:09:19] Checking backend health at: http://localhost:5050/health
+2025-10-21 09:09:19,317 - __main__ - INFO - [2025-10-21 09:09:19] ✓ Backend health check passed
+2025-10-21 09:09:19,319 - __main__ - INFO - [2025-10-21 09:09:19] ✓ Pipeline status: healthy
+2025-10-21 09:09:19,319 - __main__ - INFO - [2025-10-21 09:09:19] 
+📥 Phase 1: Job Data ETL Pipeline
+2025-10-21 09:09:19,319 - __main__ - INFO - [2025-10-21 09:09:19]   → Extracting from multiple sources...
+2025-10-21 09:09:20,258 - __main__ - INFO - [2025-10-21 09:09:20]   ✓ Extracted: 3 jobs
+2025-10-21 09:09:20,258 - __main__ - INFO - [2025-10-21 09:09:20]   ✓ Extraction time: 0.94s
+2025-10-21 09:09:20,258 - __main__ - INFO - [2025-10-21 09:09:20]   ✓ ETL Metrics:
+2025-10-21 09:09:20,258 - __main__ - INFO - [2025-10-21 09:09:20]     - Duplicates removed: 0
+2025-10-21 09:09:20,258 - __main__ - INFO - [2025-10-21 09:09:20]     - Sources used: 1
+2025-10-21 09:09:20,258 - __main__ - INFO - [2025-10-21 09:09:20] 
+🎯 Phase 2: ML Matching ETL Pipeline
+2025-10-21 09:09:20,258 - __main__ - INFO - [2025-10-21 09:09:20]   ✓ Scored: 3 jobs
+2025-10-21 09:09:20,258 - __main__ - INFO - [2025-10-21 09:09:20]   ✓ Matched: 0 high-quality matches (≥85%)
+2025-10-21 09:09:20,258 - __main__ - INFO - [2025-10-21 09:09:20]   ✓ Average score: 14.76%
+2025-10-21 09:09:20,258 - __main__ - INFO - [2025-10-21 09:09:20]   ✓ Matching time: 0.01s
+2025-10-21 09:09:20,258 - __main__ - INFO - [2025-10-21 09:09:20]   ✓ Jobs/second: 235.48
+2025-10-21 09:09:20,258 - __main__ - INFO - [2025-10-21 09:09:20] 
+ℹ️  No high-scoring matches found this cycle
+2025-10-21 09:09:20,258 - __main__ - INFO - [2025-10-21 09:09:20]    (Threshold: 85% | Avg Score: 14.76%)
+2025-10-21 09:09:20,258 - __main__ - INFO - [2025-10-21 09:09:20] 
+📊 Data Quality Report:
+2025-10-21 09:09:20,261 - __main__ - INFO - [2025-10-21 09:09:20]   Resume: 23 skills loaded
+2025-10-21 09:09:20,261 - __main__ - INFO - [2025-10-21 09:09:20]   Jobs: 3/3 complete
+2025-10-21 09:09:20,261 - __main__ - INFO - [2025-10-21 09:09:20]   Sources: Demo
+2025-10-21 09:09:20,261 - __main__ - INFO - [2025-10-21 09:09:20] 
+======================================================================
+2025-10-21 09:09:20,261 - __main__ - INFO - [2025-10-21 09:09:20] 📈 ETL Pipeline Summary:
+2025-10-21 09:09:20,261 - __main__ - INFO - [2025-10-21 09:09:20]   Total Time: 0.96s
+2025-10-21 09:09:20,261 - __main__ - INFO - [2025-10-21 09:09:20]   Extraction: 0.94s
+2025-10-21 09:09:20,261 - __main__ - INFO - [2025-10-21 09:09:20]   Matching: 0.01s
+2025-10-21 09:09:20,261 - __main__ - INFO - [2025-10-21 09:09:20]   Jobs Processed: 3
+2025-10-21 09:09:20,261 - __main__ - INFO - [2025-10-21 09:09:20]   Matches Found: 0
+2025-10-21 09:09:20,261 - __main__ - INFO - [2025-10-21 09:09:20] ======================================================================
+2025-10-21 09:09:20,261 - __main__ - INFO - [2025-10-21 09:09:20] ⏰ Next ETL run scheduled in 60 minutes
+
+2025-10-21 10:09:20,840 - __main__ - INFO - [2025-10-21 10:09:20] ======================================================================
+2025-10-21 10:09:20,846 - __main__ - INFO - [2025-10-21 10:09:20] 🔄 Starting ETL Pipeline: Job Search & Matching
+2025-10-21 10:09:20,846 - __main__ - INFO - [2025-10-21 10:09:20] ======================================================================
+2025-10-21 10:09:20,846 - __main__ - INFO - [2025-10-21 10:09:20] Checking backend health at: http://localhost:5050/health
+2025-10-21 10:09:20,895 - __main__ - INFO - [2025-10-21 10:09:20] ✓ Backend health check passed
+2025-10-21 10:09:20,897 - __main__ - INFO - [2025-10-21 10:09:20] ✓ Pipeline status: healthy
+2025-10-21 10:09:20,897 - __main__ - INFO - [2025-10-21 10:09:20] 
+📥 Phase 1: Job Data ETL Pipeline
+2025-10-21 10:09:20,897 - __main__ - INFO - [2025-10-21 10:09:20]   → Extracting from multiple sources...
+2025-10-21 10:09:21,758 - __main__ - INFO - [2025-10-21 10:09:21]   ✓ Extracted: 3 jobs
+2025-10-21 10:09:21,758 - __main__ - INFO - [2025-10-21 10:09:21]   ✓ Extraction time: 0.86s
+2025-10-21 10:09:21,758 - __main__ - INFO - [2025-10-21 10:09:21]   ✓ ETL Metrics:
+2025-10-21 10:09:21,758 - __main__ - INFO - [2025-10-21 10:09:21]     - Duplicates removed: 0
+2025-10-21 10:09:21,758 - __main__ - INFO - [2025-10-21 10:09:21]     - Sources used: 1
+2025-10-21 10:09:21,758 - __main__ - INFO - [2025-10-21 10:09:21] 
+🎯 Phase 2: ML Matching ETL Pipeline
+2025-10-21 10:09:21,758 - __main__ - INFO - [2025-10-21 10:09:21]   ✓ Scored: 3 jobs
+2025-10-21 10:09:21,759 - __main__ - INFO - [2025-10-21 10:09:21]   ✓ Matched: 0 high-quality matches (≥85%)
+2025-10-21 10:09:21,759 - __main__ - INFO - [2025-10-21 10:09:21]   ✓ Average score: 14.76%
+2025-10-21 10:09:21,759 - __main__ - INFO - [2025-10-21 10:09:21]   ✓ Matching time: 0.02s
+2025-10-21 10:09:21,759 - __main__ - INFO - [2025-10-21 10:09:21]   ✓ Jobs/second: 128.06
+2025-10-21 10:09:21,759 - __main__ - INFO - [2025-10-21 10:09:21] 
+ℹ️  No high-scoring matches found this cycle
+2025-10-21 10:09:21,759 - __main__ - INFO - [2025-10-21 10:09:21]    (Threshold: 85% | Avg Score: 14.76%)
+2025-10-21 10:09:21,759 - __main__ - INFO - [2025-10-21 10:09:21] 
+📊 Data Quality Report:
+2025-10-21 10:09:21,761 - __main__ - INFO - [2025-10-21 10:09:21]   Resume: 23 skills loaded
+2025-10-21 10:09:21,761 - __main__ - INFO - [2025-10-21 10:09:21]   Jobs: 3/3 complete
+2025-10-21 10:09:21,761 - __main__ - INFO - [2025-10-21 10:09:21]   Sources: Demo
+2025-10-21 10:09:21,761 - __main__ - INFO - [2025-10-21 10:09:21] 
+======================================================================
+2025-10-21 10:09:21,761 - __main__ - INFO - [2025-10-21 10:09:21] 📈 ETL Pipeline Summary:
+2025-10-21 10:09:21,761 - __main__ - INFO - [2025-10-21 10:09:21]   Total Time: 0.92s
+2025-10-21 10:09:21,761 - __main__ - INFO - [2025-10-21 10:09:21]   Extraction: 0.86s
+2025-10-21 10:09:21,761 - __main__ - INFO - [2025-10-21 10:09:21]   Matching: 0.02s
+2025-10-21 10:09:21,761 - __main__ - INFO - [2025-10-21 10:09:21]   Jobs Processed: 3
+2025-10-21 10:09:21,761 - __main__ - INFO - [2025-10-21 10:09:21]   Matches Found: 0
+2025-10-21 10:09:21,761 - __main__ - INFO - [2025-10-21 10:09:21] ======================================================================
+2025-10-21 10:09:21,761 - __main__ - INFO - [2025-10-21 10:09:21] ⏰ Next ETL run scheduled in 60 minutes
+
+2025-10-21 10:09:21,762 - __main__ - INFO - [2025-10-21 10:09:21] 
+🏥 ETL Health Check: HEALTHY
+2025-10-21 10:09:21,762 - __main__ - INFO - [2025-10-21 10:09:21]   Success rate: 100.0%
+2025-10-21 10:09:21,762 - __main__ - INFO - [2025-10-21 10:09:21]   Recent errors: 0
+
+2025-10-21 10:27:32,041 - __main__ - INFO - [2025-10-21 10:27:32] 
+======================================================================
+2025-10-21 10:27:32,048 - __main__ - INFO - [2025-10-21 10:27:32] 👋 Scheduler stopped by user
+2025-10-21 10:27:32,049 - __main__ - INFO - [2025-10-21 10:27:32] ======================================================================
+2025-10-21 10:27:32,050 - __main__ - INFO - [2025-10-21 10:27:32] 
+======================================================================
+2025-10-21 10:27:32,050 - __main__ - INFO - [2025-10-21 10:27:32] 📊 COMPREHENSIVE STATISTICS
+2025-10-21 10:27:32,050 - __main__ - INFO - [2025-10-21 10:27:32] ======================================================================
+2025-10-21 10:27:32,052 - __main__ - INFO - [2025-10-21 10:27:32] 
+🎯 Job Search Statistics:
+2025-10-21 10:27:32,053 - __main__ - INFO - [2025-10-21 10:27:32]   Total jobs searched: 6
+2025-10-21 10:27:32,053 - __main__ - INFO - [2025-10-21 10:27:32]   High matches found: 0
+2025-10-21 10:27:32,053 - __main__ - INFO - [2025-10-21 10:27:32]   Notifications sent: 0
+2025-10-21 10:27:32,053 - __main__ - INFO - [2025-10-21 10:27:32]   Last run: 2025-10-21 10:09:21
+2025-10-21 10:27:32,054 - __main__ - INFO - [2025-10-21 10:27:32] 
+🔧 ETL Pipeline Health:
+2025-10-21 10:27:32,054 - __main__ - INFO - [2025-10-21 10:27:32]   Status: HEALTHY
+2025-10-21 10:27:32,054 - __main__ - INFO - [2025-10-21 10:27:32]   Total pipeline runs: 2
+2025-10-21 10:27:32,054 - __main__ - INFO - [2025-10-21 10:27:32]   Recent errors (24h): 0
+2025-10-21 10:27:32,054 - __main__ - INFO - [2025-10-21 10:27:32] 
+⚡ Performance Metrics:
+2025-10-21 10:27:32,055 - __main__ - INFO - [2025-10-21 10:27:32]   Avg extraction time: 0.90s
+2025-10-21 10:27:32,055 - __main__ - INFO - [2025-10-21 10:27:32]   Avg matching time: 0.02s
+2025-10-21 10:27:32,056 - __main__ - INFO - [2025-10-21 10:27:32]   Total jobs processed: 6
+2025-10-21 10:27:32,056 - __main__ - INFO - [2025-10-21 10:27:32]   Success rate: 100.0%
+2025-10-21 10:27:32,056 - __main__ - INFO - [2025-10-21 10:27:32] ======================================================================
+

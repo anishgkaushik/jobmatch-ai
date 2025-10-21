@@ -1,0 +1,129 @@
+{
+  "resume": {
+    "raw_text": "ANISH GANGUR KAUSHIK Pilot Point, TX (203) 809-7892  akaus3@unh.newhaven.edu  LinkedIn  GitHub  Authorized to Work (USA Citizen) EDUCATION Master of Science in Business Analytics, University of New Haven, New Haven, CT Dec 2024  Relevant Coursework: Machine Learning, Power BI, Database Design and Database Management, Data Mining for Business Intelligence, AI for Business, Application Development and Cloud Computing. Bachelor of Technology in Computer Science, SJB Institute of Technology, Bangalore, India Jul 2021 TECHNICAL SKILLS Programming Languages: SQL, Python (Pandas, NumPy, scikit-learn), R, Power Query, M, PySpark (familiar). ETL & Scripting: PostgreSQL, MySQL, SQL Server, T-SQL, Data Transformation, Loading (ETL). Pipeline Tools: Data Extraction, Data Profiling, Performance Debugging, Data Warehousing, REST APIs. BI & Viz: Power BI, Tableau, DAX, StarSnowflake, Paginated Reports (SSRS), Alteryx. Performance Optimization: Indexing, Partitioning, Aggregations, Query Folding, Incremental Refresh Strategies, Looker. Cloud & Version Control: Dbt, Docker, Azure Data Factory, Prefect, AWS (Athena, S3, EC2) Snowflake, Git, Databricks. Statistical Analysis: NLP (tokenization, text cleaning, fuzzy matching), ANOVA, Time Series Forecasting WORK EXPERIENCE Associate Data Engineer Intern, 12-15 Molecular Diagnostics, Connecticut Jan 2024  May 2024  Designed enterprise BI dashboards with advanced DAX and semantic models, enabling stakeholders to track operational KPIs.  Developed data validation scripts in Python and SQL to ensure accuracy and reliability of analytics workflows.  Built production Power BI dashboards and semantic models (star schema) for operations; standardized DAX measuresKPIs and improved report responsiveness via incremental refresh and optimized relationships.  Developed KPI dashboards in Power BITableau to support executive decision-making.  Collaborated with data owners to ensure data integrity and adherence to governance standards during ETL workflows and dashboard creation.  Partnered with legal, business and engineering stakeholders and developed a full-stack data reporting solutions using Python, SQL, and Power BI that improved operational visibility. Data Engineer Power BI Developer, Hexaware Technologies, India Aug 2021  Aug 2023  Designed and developed large-scale Power BI solutions with DAX, M, and custom visuals to track key performance metrics and visualize trends across large datasets, delivering real-time insights for informed decision-making.  Wrote custom JavaScript code to extract required data from the front-end application, automated data ingestion into Azure Blob storage, and integrated the pipeline with Power BI to enable real-time reporting and visualization  Automated ingestion workflows and optimized datasets with incremental refresh and query folding, improving performance by 30% and implemented Row Level Security (RLS) and role-based governance to enable secure reporting access.  Designed and optimized ETL pipelines using SQL and JS to transform millions of rows of data built secure, real-time Power BI dashboards with RLS for business stakeholders.  Ensured pipeline reliability and integrity by implementing incremental refresh and automated testing processes. Built end-to-end BI solutions with Power BI (DAX, role-based security, time-intelligence) supporting strategic operations.  Applied AB testing and cohort analysis to evaluate product performance and drive data-backed recommendations.  Collaborated with cross-functional business units to translate analytical requirements into interactive data visualizations supporting strategic decision-making. PROJECTS F1 Telemetry ETL Pipeline Python, PowerBI & Prefect Aug 2025  Built an end-to-end ML-ready ETL pipeline to ingest live Formula 1 telemetry from the official API via Kafka, normalized and enrich data with Python, and loaded it into PostgreSQL, applied data validation checks, and visualized real-time KPIs in Power BI dashboards. Implemented indexing and schema optimization for fast querying. FDA Analysis R, PowerBI Nov 2024 Automated data ingestion from the openFDA API, performing data cleaning, normalization, and NLP preprocessing (e.g., standardizing text fields, tokenization) for downstream analysis. Implemented SMOTE for class imbalance, one-hot encoding, and feature selection to prepare data for modeling. Trained and evaluated Elastic Net classification models (via glmnet) to predict enforcement outcomes; serialized models for automated, unattended retraining. Identification of Arecanuts Python, TensorFlow, U-Net, OpenCV, Flask Aug 2021  Deployed U-Net deep-learning models for agricultural image classification (9296% accuracy). Used Kafka to stream images into TensorFlow for real-time inference and integrated the system into a Flask web app, demonstrating applied AIML with client-facing potential. Explored generative model architectures and integrated RESTful inference endpoints into Flask services, demonstrating applied AI workflows.",
+    "email": "akaus3@unh.newhaven.edu",
+    "phone": "(203) 809-7892",
+    "skills": [
+      "Aws",
+      "Azure",
+      "Dbt",
+      "Docker",
+      "Flask",
+      "Git",
+      "Go",
+      "Java",
+      "Javascript",
+      "Kafka",
+      "Mysql",
+      "Numpy",
+      "Pandas",
+      "Postgresql",
+      "Power Bi",
+      "Python",
+      "R",
+      "Rest Api",
+      "Scikit-Learn",
+      "Spark",
+      "Sql",
+      "Tableau",
+      "Tensorflow"
+    ],
+    "experience": "Not specified",
+    "parsed_at": "2025-10-21T10:11:18.579099",
+    "_metadata": {
+      "pipeline": "ResumeETL",
+      "version": "2.0",
+      "transformations": [
+        "sanitize",
+        "normalize",
+        "extract_features"
+      ]
+    }
+  },
+  "jobs": [
+    {
+      "title": "Senior Python Developer",
+      "company": "Tech Innovations Inc",
+      "location": "Remote",
+      "description": "We are seeking a Senior Python Developer with 5+ years of experience. Must have expertise in Django, Flask, PostgreSQL, AWS, Docker, and Kubernetes. ETL pipeline experience is a plus. You will build scalable data processing systems.",
+      "url": "https://example.com/job1",
+      "posted_date": "2025-10-20T23:13:12.890111",
+      "source": "Demo",
+      "salary": "$120k - $160k",
+      "tags": [
+        "Python",
+        "Django",
+        "AWS",
+        "PostgreSQL",
+        "ETL"
+      ],
+      "_metadata": {
+        "transformed_at": "2025-10-20T23:13:12.890258",
+        "pipeline": "JobDataETL",
+        "version": "2.0"
+      },
+      "_lineage": {
+        "source": "demo",
+        "extracted_at": "2025-10-20T23:13:12.890116"
+      }
+    },
+    {
+      "title": "Full Stack Engineer",
+      "company": "StartupXYZ",
+      "location": "San Francisco, CA",
+      "description": "Looking for a Full Stack Engineer proficient in React, Node.js, TypeScript, and MongoDB. Must have experience building scalable web applications, RESTful APIs, and microservices architecture.",
+      "url": "https://example.com/job2",
+      "posted_date": "2025-10-20T23:13:12.890121",
+      "source": "Demo",
+      "salary": "$130k - $170k",
+      "tags": [
+        "React",
+        "Node.js",
+        "MongoDB",
+        "REST API",
+        "TypeScript"
+      ],
+      "_metadata": {
+        "transformed_at": "2025-10-20T23:13:12.890275",
+        "pipeline": "JobDataETL",
+        "version": "2.0"
+      },
+      "_lineage": {
+        "source": "demo",
+        "extracted_at": "2025-10-20T23:13:12.890123"
+      }
+    },
+    {
+      "title": "DevOps Engineer",
+      "company": "Cloud Solutions Ltd",
+      "location": "New York, NY",
+      "description": "Seeking a DevOps Engineer with strong knowledge of AWS, Kubernetes, Docker, Terraform, and CICD pipelines. Experience with Jenkins, GitLab CI, and infrastructure as code required.",
+      "url": "https://example.com/job3",
+      "posted_date": "2025-10-20T23:13:12.890124",
+      "source": "Demo",
+      "salary": "$140k - $180k",
+      "tags": [
+        "AWS",
+        "Kubernetes",
+        "Docker",
+        "Jenkins",
+        "Terraform"
+      ],
+      "_metadata": {
+        "transformed_at": "2025-10-20T23:13:12.890291",
+        "pipeline": "JobDataETL",
+        "version": "2.0"
+      },
+      "_lineage": {
+        "source": "demo",
+        "extracted_at": "2025-10-20T23:13:12.890125"
+      }
+    }
+  ],
+  "applied_jobs": [],
+  "metadata": {
+    "created_at": "2025-10-20T23:12:54.905135",
+    "version": "2.0",
+    "last_updated": "2025-10-21T10:11:18.579111"
+  }
+}
